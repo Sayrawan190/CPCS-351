@@ -1,0 +1,1147 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "PredictAI API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_api_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Model not ready",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/model/info": {
+      "get": {
+        "summary": "Model Info",
+        "operationId": "model_info_api_v1_model_info_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelInfo"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Local artifact unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/predict": {
+      "post": {
+        "summary": "Predict",
+        "operationId": "predict_api_v1_predict_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PredictionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PredictionResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Local artifact unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid prediction input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/metrics": {
+      "get": {
+        "summary": "Metrics",
+        "operationId": "metrics_api_v1_metrics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetricsResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Local artifact unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/experiments": {
+      "get": {
+        "summary": "Experiments",
+        "operationId": "experiments_api_v1_experiments_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExperimentResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Local artifact unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/data-insights": {
+      "get": {
+        "summary": "Insights",
+        "operationId": "insights_api_v1_data_insights_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataInsights"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Local artifact unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ApiError": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "issues": {
+            "items": {
+              "$ref": "#/components/schemas/FieldIssue"
+            },
+            "type": "array",
+            "title": "Issues"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ApiError"
+      },
+      "DataInsights": {
+        "properties": {
+          "checks": {
+            "$ref": "#/components/schemas/DatasetChecks"
+          },
+          "target_distribution": {
+            "items": {
+              "$ref": "#/components/schemas/TargetCount"
+            },
+            "type": "array",
+            "title": "Target Distribution"
+          },
+          "failure_by_type": {
+            "items": {
+              "$ref": "#/components/schemas/TypeSummary"
+            },
+            "type": "array",
+            "title": "Failure By Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "checks",
+          "target_distribution",
+          "failure_by_type"
+        ],
+        "title": "DataInsights"
+      },
+      "DatasetChecks": {
+        "properties": {
+          "rows": {
+            "type": "integer",
+            "title": "Rows"
+          },
+          "columns": {
+            "type": "integer",
+            "title": "Columns"
+          },
+          "missing_cells": {
+            "type": "integer",
+            "title": "Missing Cells"
+          },
+          "duplicate_full_rows": {
+            "type": "integer",
+            "title": "Duplicate Full Rows"
+          },
+          "duplicate_candidate_input_rows": {
+            "type": "integer",
+            "title": "Duplicate Candidate Input Rows"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rows",
+          "columns",
+          "missing_cells",
+          "duplicate_full_rows",
+          "duplicate_candidate_input_rows"
+        ],
+        "title": "DatasetChecks"
+      },
+      "DevelopmentResult": {
+        "properties": {
+          "config_id": {
+            "type": "string",
+            "title": "Config Id"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "features": {
+            "type": "string",
+            "title": "Features"
+          },
+          "weighted": {
+            "type": "boolean",
+            "title": "Weighted"
+          },
+          "hyperparameters": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Hyperparameters"
+          },
+          "successful_folds": {
+            "type": "integer",
+            "title": "Successful Folds"
+          },
+          "failed_folds": {
+            "type": "integer",
+            "title": "Failed Folds"
+          },
+          "accuracy_mean": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Accuracy Mean"
+          },
+          "balanced_accuracy_mean": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Balanced Accuracy Mean"
+          },
+          "average_precision_mean": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Average Precision Mean"
+          },
+          "average_precision_std": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Average Precision Std"
+          },
+          "failure_precision_mean": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Failure Precision Mean"
+          },
+          "failure_recall_mean": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Failure Recall Mean"
+          },
+          "failure_f1_mean": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Failure F1 Mean"
+          },
+          "roc_auc_mean": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Roc Auc Mean"
+          },
+          "training_seconds_mean": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Training Seconds Mean"
+          },
+          "inference_seconds_mean": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Inference Seconds Mean"
+          }
+        },
+        "type": "object",
+        "required": [
+          "config_id",
+          "model",
+          "features",
+          "weighted",
+          "hyperparameters",
+          "successful_folds",
+          "failed_folds",
+          "accuracy_mean",
+          "balanced_accuracy_mean",
+          "average_precision_mean",
+          "average_precision_std",
+          "failure_precision_mean",
+          "failure_recall_mean",
+          "failure_f1_mean",
+          "roc_auc_mean",
+          "training_seconds_mean",
+          "inference_seconds_mean"
+        ],
+        "title": "DevelopmentResult"
+      },
+      "ExperimentResponse": {
+        "properties": {
+          "selection_metric": {
+            "type": "string",
+            "const": "mean_fold_average_precision",
+            "title": "Selection Metric"
+          },
+          "selected": {
+            "items": {
+              "$ref": "#/components/schemas/SelectedResult"
+            },
+            "type": "array",
+            "title": "Selected"
+          },
+          "baseline": {
+            "items": {
+              "$ref": "#/components/schemas/DevelopmentResult"
+            },
+            "type": "array",
+            "title": "Baseline"
+          },
+          "successful_fits": {
+            "type": "integer",
+            "title": "Successful Fits"
+          },
+          "failed_fits": {
+            "type": "integer",
+            "title": "Failed Fits"
+          }
+        },
+        "type": "object",
+        "required": [
+          "selection_metric",
+          "selected",
+          "baseline",
+          "successful_fits",
+          "failed_fits"
+        ],
+        "title": "ExperimentResponse"
+      },
+      "FieldIssue": {
+        "properties": {
+          "field": {
+            "type": "string",
+            "title": "Field"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          }
+        },
+        "type": "object",
+        "required": [
+          "field",
+          "code"
+        ],
+        "title": "FieldIssue"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "degraded"
+            ],
+            "title": "Status"
+          },
+          "model_available": {
+            "type": "boolean",
+            "title": "Model Available"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "model_available"
+        ],
+        "title": "HealthResponse"
+      },
+      "HoldoutResult": {
+        "properties": {
+          "decision": {
+            "type": "string",
+            "enum": [
+              "default",
+              "deployment"
+            ],
+            "title": "Decision"
+          },
+          "threshold": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Threshold"
+          },
+          "precision": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Precision"
+          },
+          "recall": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Recall"
+          },
+          "f1": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "F1"
+          },
+          "f2": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "F2"
+          },
+          "balanced_accuracy": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Balanced Accuracy"
+          },
+          "accuracy": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Accuracy"
+          },
+          "average_precision": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Average Precision"
+          },
+          "roc_auc": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Roc Auc"
+          },
+          "specificity": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Specificity"
+          },
+          "false_positive_rate": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "False Positive Rate"
+          },
+          "false_negative_rate": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "False Negative Rate"
+          },
+          "predicted_positive_rate": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Predicted Positive Rate"
+          },
+          "tp": {
+            "type": "integer",
+            "title": "Tp"
+          },
+          "tn": {
+            "type": "integer",
+            "title": "Tn"
+          },
+          "fp": {
+            "type": "integer",
+            "title": "Fp"
+          },
+          "fn": {
+            "type": "integer",
+            "title": "Fn"
+          },
+          "records": {
+            "type": "integer",
+            "title": "Records"
+          },
+          "failures": {
+            "type": "integer",
+            "title": "Failures"
+          },
+          "inference_seconds": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Inference Seconds"
+          },
+          "fit_seconds": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Fit Seconds"
+          }
+        },
+        "type": "object",
+        "required": [
+          "decision",
+          "threshold",
+          "precision",
+          "recall",
+          "f1",
+          "f2",
+          "balanced_accuracy",
+          "accuracy",
+          "average_precision",
+          "roc_auc",
+          "specificity",
+          "false_positive_rate",
+          "false_negative_rate",
+          "predicted_positive_rate",
+          "tp",
+          "tn",
+          "fp",
+          "fn",
+          "records",
+          "failures",
+          "inference_seconds",
+          "fit_seconds"
+        ],
+        "title": "HoldoutResult"
+      },
+      "InputFeature": {
+        "properties": {
+          "field": {
+            "type": "string",
+            "title": "Field"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "development_range": {
+            "anyOf": [
+              {
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array",
+                "maxItems": 2,
+                "minItems": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Development Range"
+          }
+        },
+        "type": "object",
+        "required": [
+          "field",
+          "name",
+          "unit",
+          "development_range"
+        ],
+        "title": "InputFeature"
+      },
+      "MetricsResponse": {
+        "properties": {
+          "partition": {
+            "type": "string",
+            "const": "internal_holdout",
+            "title": "Partition"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/HoldoutResult"
+            },
+            "type": "array",
+            "title": "Results"
+          }
+        },
+        "type": "object",
+        "required": [
+          "partition",
+          "results"
+        ],
+        "title": "MetricsResponse"
+      },
+      "ModelInfo": {
+        "properties": {
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "parameters": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Parameters"
+          },
+          "input_features": {
+            "items": {
+              "$ref": "#/components/schemas/InputFeature"
+            },
+            "type": "array",
+            "title": "Input Features"
+          },
+          "product_types": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "H",
+                "L",
+                "M"
+              ]
+            },
+            "type": "array",
+            "title": "Product Types"
+          },
+          "engineered_features": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Engineered Features"
+          },
+          "decision_threshold": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Decision Threshold"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model",
+          "parameters",
+          "input_features",
+          "product_types",
+          "engineered_features",
+          "decision_threshold",
+          "limitations"
+        ],
+        "title": "ModelInfo"
+      },
+      "PredictionRequest": {
+        "properties": {
+          "product_type": {
+            "type": "string",
+            "enum": [
+              "H",
+              "L",
+              "M"
+            ],
+            "title": "Product Type"
+          },
+          "air_temperature": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Air Temperature",
+            "description": "Air temperature in kelvin (K)."
+          },
+          "process_temperature": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Process Temperature",
+            "description": "Process temperature in kelvin (K)."
+          },
+          "rotational_speed": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Rotational Speed",
+            "description": "Rotational speed in rpm."
+          },
+          "torque": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Torque",
+            "description": "Torque magnitude in Nm."
+          },
+          "tool_wear": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Tool Wear",
+            "description": "Tool wear in minutes."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "product_type",
+          "air_temperature",
+          "process_temperature",
+          "rotational_speed",
+          "torque",
+          "tool_wear"
+        ],
+        "title": "PredictionRequest"
+      },
+      "PredictionResponse": {
+        "properties": {
+          "predicted_class": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ],
+            "title": "Predicted Class"
+          },
+          "failure_score": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Failure Score"
+          },
+          "decision_threshold": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Decision Threshold"
+          },
+          "temperature_difference_k": {
+            "type": "number",
+            "title": "Temperature Difference K"
+          },
+          "mechanical_power_w": {
+            "type": "number",
+            "title": "Mechanical Power W"
+          },
+          "input_range_warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Input Range Warnings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "predicted_class",
+          "failure_score",
+          "decision_threshold",
+          "temperature_difference_k",
+          "mechanical_power_w",
+          "input_range_warnings"
+        ],
+        "title": "PredictionResponse"
+      },
+      "SelectedResult": {
+        "properties": {
+          "config_id": {
+            "type": "string",
+            "title": "Config Id"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "features": {
+            "type": "string",
+            "title": "Features"
+          },
+          "weighted": {
+            "type": "boolean",
+            "title": "Weighted"
+          },
+          "hyperparameters": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Hyperparameters"
+          },
+          "successful_folds": {
+            "type": "integer",
+            "title": "Successful Folds"
+          },
+          "failed_folds": {
+            "type": "integer",
+            "title": "Failed Folds"
+          },
+          "accuracy_mean": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Accuracy Mean"
+          },
+          "balanced_accuracy_mean": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Balanced Accuracy Mean"
+          },
+          "average_precision_mean": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Average Precision Mean"
+          },
+          "average_precision_std": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Average Precision Std"
+          },
+          "failure_precision_mean": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Failure Precision Mean"
+          },
+          "failure_recall_mean": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Failure Recall Mean"
+          },
+          "failure_f1_mean": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Failure F1 Mean"
+          },
+          "roc_auc_mean": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Roc Auc Mean"
+          },
+          "training_seconds_mean": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Training Seconds Mean"
+          },
+          "inference_seconds_mean": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Inference Seconds Mean"
+          },
+          "ap_rank": {
+            "type": "integer",
+            "title": "Ap Rank"
+          }
+        },
+        "type": "object",
+        "required": [
+          "config_id",
+          "model",
+          "features",
+          "weighted",
+          "hyperparameters",
+          "successful_folds",
+          "failed_folds",
+          "accuracy_mean",
+          "balanced_accuracy_mean",
+          "average_precision_mean",
+          "average_precision_std",
+          "failure_precision_mean",
+          "failure_recall_mean",
+          "failure_f1_mean",
+          "roc_auc_mean",
+          "training_seconds_mean",
+          "inference_seconds_mean",
+          "ap_rank"
+        ],
+        "title": "SelectedResult"
+      },
+      "TargetCount": {
+        "properties": {
+          "label": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ],
+            "title": "Label"
+          },
+          "records": {
+            "type": "integer",
+            "title": "Records"
+          },
+          "share": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Share"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "records",
+          "share"
+        ],
+        "title": "TargetCount"
+      },
+      "TypeSummary": {
+        "properties": {
+          "product_type": {
+            "type": "string",
+            "enum": [
+              "H",
+              "L",
+              "M"
+            ],
+            "title": "Product Type"
+          },
+          "records": {
+            "type": "integer",
+            "title": "Records"
+          },
+          "failures": {
+            "type": "integer",
+            "title": "Failures"
+          },
+          "failure_rate": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Failure Rate"
+          }
+        },
+        "type": "object",
+        "required": [
+          "product_type",
+          "records",
+          "failures",
+          "failure_rate"
+        ],
+        "title": "TypeSummary"
+      }
+    }
+  }
+}

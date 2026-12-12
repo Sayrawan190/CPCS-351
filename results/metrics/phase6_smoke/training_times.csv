@@ -1,0 +1,5 @@
+stage,config_id,model,features,weighted,hyperparameters,fold,gap_rows,training_size,validation_size,status,error,training_seconds,inference_seconds
+baseline,smoke-dummy-original-unweighted,dummy,original,False,"{""strategy"": ""most_frequent""}",1,0,6000,2000,success,,0.04222300008405,0.009458999964408576
+baseline,smoke-random_forest-original-unweighted,random_forest,original,False,"{""bootstrap"": true, ""max_depth"": null, ""max_features"": ""sqrt"", ""min_samples_leaf"": 1, ""n_estimators"": 5, ""n_jobs"": 1, ""random_state"": 42}",1,0,6000,2000,success,,0.035883800010196865,0.01191339991055429
+baseline,smoke-svm-original-unweighted,svm,original,False,"{""C"": 1.0, ""gamma"": ""scale"", ""kernel"": ""rbf""}",1,0,6000,2000,success,,0.1138635000679642,0.1390546999173239
+baseline,smoke-xgboost-original-unweighted,xgboost,original,False,"{""colsample_bytree"": 0.8, ""eval_metric"": ""logloss"", ""learning_rate"": 0.05, ""max_depth"": 4, ""n_estimators"": 5, ""n_jobs"": 2, ""objective"": ""binary:logistic"", ""random_state"": 42, ""subsample"": 0.8, ""tree_method"": ""hist""}",1,0,6000,2000,success,,1.9005799000151455,0.011363500030711293

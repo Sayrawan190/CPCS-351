@@ -1,0 +1,45 @@
+# Local Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+pytest-cache-files-*/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Generated model artifacts
+/models/*
+!/models/.gitkeep
+*.joblib
+*.pkl
+*.pickle
+*.onnx
+
+# Local secrets
+.env
+.env.*
+!.env.example
+.secrets/
+.streamlit/secrets.toml
+credentials.json
+*.pem
+*.key
+
+# Local web development tools and build output
+/.tools/
+/frontend/node_modules/
+/frontend/dist/
+/frontend/coverage/
+
+# Local checkpoint archives
+/backups/
+
+# Browser test diagnostics and local screenshot evidence
+/qa-evidence/
+/.predictai-run/

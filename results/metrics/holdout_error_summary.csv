@@ -1,0 +1,29 @@
+decision,error,measurement,count,mean,median,min,max
+default,false_positive,Air temperature [K],0,,,,
+default,false_positive,Process temperature [K],0,,,,
+default,false_positive,Rotational speed [rpm],0,,,,
+default,false_positive,Torque [Nm],0,,,,
+default,false_positive,Tool wear [min],0,,,,
+default,false_positive,Temperature difference [K],0,,,,
+default,false_positive,Mechanical power [W],0,,,,
+default,false_negative,Air temperature [K],18,298.48333333333335,298.5,297.1,300.7
+default,false_negative,Process temperature [K],18,309.56666666666666,309.55,308.1,311.9
+default,false_negative,Rotational speed [rpm],18,1554.2777777777778,1433.0,1323.0,2271.0
+default,false_negative,Torque [Nm],18,40.922222222222224,45.349999999999994,16.2,60.9
+default,false_negative,Tool wear [min],18,210.44444444444446,211.0,163.0,238.0
+default,false_negative,Temperature difference [K],18,11.083333333333334,11.05,10.8,11.5
+default,false_negative,Mechanical power [W],18,6363.842207901999,6485.45151419321,3852.6607348033067,8673.308998030701
+deployment,false_positive,Air temperature [K],15,298.74,298.6,297.3,300.8
+deployment,false_positive,Process temperature [K],15,309.7066666666667,309.6,308.1,312.0
+deployment,false_positive,Rotational speed [rpm],15,1465.4,1369.0,1274.0,2636.0
+deployment,false_positive,Torque [Nm],15,51.37333333333333,57.0,12.8,67.3
+deployment,false_positive,Tool wear [min],15,192.2,201.0,84.0,235.0
+deployment,false_positive,Temperature difference [K],15,10.966666666666669,11.0,9.8,11.7
+deployment,false_positive,Mechanical power [W],15,7433.721708991666,7966.576314679141,3533.3283135414163,8978.69274791065
+deployment,false_negative,Air temperature [K],12,298.51666666666665,298.45,297.1,300.7
+deployment,false_negative,Process temperature [K],12,309.65833333333336,309.55,308.1,311.9
+deployment,false_negative,Rotational speed [rpm],12,1641.0,1584.0,1323.0,2271.0
+deployment,false_negative,Torque [Nm],12,34.916666666666664,34.25,16.2,50.2
+deployment,false_negative,Tool wear [min],12,208.41666666666666,209.5,163.0,225.0
+deployment,false_negative,Temperature difference [K],12,11.141666666666666,11.149999999999999,10.8,11.5
+deployment,false_negative,Mechanical power [W],12,5721.035699063238,5684.9894140217975,3852.6607348033067,7447.742287938788

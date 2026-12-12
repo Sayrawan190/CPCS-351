@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "model": "random_forest",
+  "configuration_id": "random_forest-engineered-unweighted-tune-08",
+  "hyperparameters": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": null,
+    "criterion": "gini",
+    "max_depth": 10,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 3,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 200,
+    "n_jobs": 1,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "weighted": false,
+  "input_features": [
+    {
+      "name": "Type",
+      "unit": "category"
+    },
+    {
+      "name": "Air temperature [K]",
+      "unit": "K"
+    },
+    {
+      "name": "Process temperature [K]",
+      "unit": "K"
+    },
+    {
+      "name": "Rotational speed [rpm]",
+      "unit": "rpm"
+    },
+    {
+      "name": "Torque [Nm]",
+      "unit": "Nm"
+    },
+    {
+      "name": "Tool wear [min]",
+      "unit": "min"
+    }
+  ],
+  "engineered_features": {
+    "Temperature difference [K]": "round(Process temperature [K] - Air temperature [K], 1)",
+    "Mechanical power [W]": "Torque [Nm] * (2 * pi * Rotational speed [rpm] / 60)"
+  },
+  "preprocessing": {
+    "feature_selector": "src.preprocessing.select_features",
+    "type": "one-hot; unseen category ignored by encoder",
+    "numeric": "passthrough"
+  },
+  "threshold": 0.22,
+  "criterion": "Maximum pooled development OOF F2; ties use recall, precision, higher threshold.",
+  "decision_rule": "Positive when score >= threshold; score is uncalibrated.",
+  "training_partition": {
+    "first_row": 1,
+    "last_row": 8000,
+    "rows": 8000
+  },
+  "random_seed": 42,
+  "dataset_sha256": "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e",
+  "package_versions": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "xgboost": "3.4.1",
+    "matplotlib": "3.11.2"
+  },
+  "product_types": [
+    "H",
+    "L",
+    "M"
+  ],
+  "development_ranges": {
+    "Air temperature [K]": [
+      295.3,
+      304.5
+    ],
+    "Process temperature [K]": [
+      305.7,
+      313.8
+    ],
+    "Rotational speed [rpm]": [
+      1168.0,
+      2886.0
+    ],
+    "Torque [Nm]": [
+      3.8,
+      76.6
+    ],
+    "Tool wear [min]": [
+      0.0,
+      253.0
+    ]
+  }
+}

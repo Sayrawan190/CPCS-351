@@ -1,0 +1,4 @@
+# Preserve exact bytes for the historical scientific checksum manifest.
+/data/raw/ai4i2020.csv -text
+/config/final_model.json -text
+/results/** -text

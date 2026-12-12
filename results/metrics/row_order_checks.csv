@@ -1,0 +1,6 @@
+check,value
+UDI strictly increasing,True
+UDI increments by one,True
+tool wear decreases between rows,119
+consecutive pairs with two failures,29
+records following a failure,339

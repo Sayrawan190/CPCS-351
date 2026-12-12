@@ -1,0 +1,15 @@
+column,description,dtype,missing
+UDI,Sequential record identifier,int64,0
+Product ID,Product quality prefix and serial identifier,str,0
+Type,"Product quality category (L, M, H)",str,0
+Air temperature [K],Ambient air temperature in kelvin,float64,0
+Process temperature [K],Operating process temperature in kelvin,float64,0
+Rotational speed [rpm],Tool rotation in revolutions per minute,int64,0
+Torque [Nm],Turning moment in newton-metres,float64,0
+Tool wear [min],Accumulated tool wear in minutes,int64,0
+Machine failure,Recorded binary failure outcome,int64,0
+TWF,Tool wear failure flag,int64,0
+HDF,Heat dissipation failure flag,int64,0
+PWF,Power failure flag,int64,0
+OSF,Overstrain failure flag,int64,0
+RNF,Random failure flag,int64,0

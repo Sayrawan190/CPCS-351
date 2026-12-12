@@ -1,0 +1,6 @@
+dist/
+package-lock.json
+src/types/api.generated.ts
+src/types/openapi.json
+src/features/science/holdout.generated.json
+DESIGN.md

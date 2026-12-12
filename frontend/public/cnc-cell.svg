@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 455" fill="none">
+  <title>Technical illustration of an enclosed CNC machining cell</title>
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" stroke="#8cc4fb" stroke-opacity=".10"/>
+    </pattern>
+    <linearGradient id="shell" x1="250" y1="70" x2="650" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#647e98"/><stop offset="1" stop-color="#253f57"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#grid)" d="M0 0h760v455H0z"/>
+  <path d="M107 407h595M185 428h450" stroke="#52738d" stroke-opacity=".7"/>
+  <path d="m202 117 68-52h342l-60 52z" fill="#768b9f" stroke="#9ab0c3"/>
+  <path d="m552 117 60-52 70 30v252l-69 60-61-20z" fill="#253d53" stroke="#6f8ba6"/>
+  <path d="m611 130 43-26v224l-43 43z" fill="#34536b" stroke="#718aa0"/>
+  <path d="M202 117h410v290H202z" fill="url(#shell)" stroke="#91afc7" stroke-width="2"/>
+  <path d="M217 131h379v37H217z" fill="#243d55" stroke="#7593ac"/>
+  <path d="M229 150h118m18 0h30m104 0h70" stroke="#88a2b7" stroke-width="3"/>
+  <path d="M216 179h303v187H216z" fill="#111e2c" stroke="#a1b9cd" stroke-width="2"/>
+  <path d="M228 191h278v160H228z" fill="#254759" stroke="#4b7080"/>
+  <path d="m228 338 278-25v38H228z" fill="#182d3d"/>
+  <path d="M244 323h244l-16 13H255z" fill="#7d96a9" stroke="#99b4c4"/>
+  <path d="M271 312h187v12H271z" fill="#426c7f"/>
+  <path d="M296 299h124v15H296z" fill="#8aa7b5" stroke="#bed3dc"/>
+  <path d="M324 190h98v20h-15v45h-68v-45h-15z" fill="#69899c" stroke="#a9c1ce" stroke-width="2"/>
+  <path d="M352 253h42v17h-42zM364 270h18v16h-18z" fill="#a0b9c7"/>
+  <path d="M373 285v13" stroke="#ffce45" stroke-width="3"/>
+  <path d="m236 210 32-22m-21 51 70-50m117 44 62-44m-70 73 70-48" stroke="#7ca9b9" stroke-opacity=".33" stroke-width="3"/>
+  <path d="M368 180h7v186h-7z" fill="#385368" opacity=".6"/>
+  <path d="M354 248v41m34-41v41" stroke="#b4c8d7" stroke-width="3"/>
+  <path d="M532 184h65v120h-65z" rx="3" fill="#182838" stroke="#819eb4"/>
+  <path d="M539 195h51v38h-51z" fill="#244e61" stroke="#568c9a"/>
+  <path d="M543 219h8l5-10 8 14 8-18 5 10h9" stroke="#76d1d7" stroke-width="2"/>
+  <path d="M541 245h9m7 0h9m7 0h9m-41 10h9m7 0h9m7 0h9m-41 10h9m7 0h9m7 0h9" stroke="#91a7b8" stroke-width="3"/>
+  <circle cx="548" cy="285" r="5" fill="#ffce45"/>
+  <circle cx="569" cy="285" r="5" fill="#2874bd"/>
+  <path d="M219 378h377v14H219z" fill="#233c54" stroke="#587990"/>
+  <path d="M226 407v13h28v-13m300 0v13h29v-13" fill="#253f57" stroke="#66839b"/>
+  <path d="M580 72V38h11v30" fill="#52738d" stroke="#91afc7"/>
+  <path d="M580 40h11V27h-11z" fill="#ffce45"/>
+  <path d="M109 267h45l15-22h32m412 82h43l19-18h42M314 65l-16-24h-58" stroke="#76d1d7" stroke-opacity=".73"/>
+  <circle cx="109" cy="267" r="3" fill="#76d1d7"/><circle cx="717" cy="309" r="3" fill="#76d1d7"/><circle cx="240" cy="41" r="3" fill="#76d1d7"/>
+</svg>

@@ -1,0 +1,12 @@
+# Install after the existing pinned project requirements.
+-c ../requirements.txt
+fastapi==0.165.2
+pydantic==2.14.4
+pydantic-core==2.50.5
+annotated-doc==0.0.7
+annotated-types==0.8.0
+typing-inspection==0.4.5
+opentelemetry-api==1.46.1
+starlette==1.10.0
+uvicorn==0.55.0
+httpx==0.29.0

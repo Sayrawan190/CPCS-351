@@ -1,0 +1,11 @@
+feature,impurity_importance
+Mechanical power [W],0.24726397969108638
+Rotational speed [rpm],0.2084784022220126
+Torque [Nm],0.17679447743669707
+Temperature difference [K],0.17082467331327122
+Tool wear [min],0.11676062255465604
+Air temperature [K],0.04110635768782648
+Process temperature [K],0.02805844336217451
+Type_L,0.006251461202999898
+Type_M,0.003397960334469498
+Type_H,0.0010636221948062401

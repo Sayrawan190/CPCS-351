@@ -1,0 +1,208 @@
+/*
+ * PredictAI design tokens.
+ * Reference: frontend/DESIGN.md (Linear-style system). Dark mode follows the
+ * documented surface ladder; light mode mirrors it with the inverse surfaces.
+ * A single lavender accent; red, amber and green only carry model status.
+ */
+:root {
+  color-scheme: light;
+
+  /* Accent: lavender-blue, used for primary actions, focus, links, the mark. */
+  --accent: #5e6ad2;
+  --accent-hover: #4f5bc4;
+  --accent-active: #4651b4;
+  --accent-ink: #4a54c4;
+  --on-accent: #ffffff;
+  --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
+  --accent-line: color-mix(in srgb, var(--accent) 32%, transparent);
+
+  /* Surface ladder */
+  --canvas: #f3f4f6;
+  --panel: #fbfbfc;
+  --surface: #ffffff;
+  --surface-raised: #f5f6f7;
+  --surface-hover: #eff0f3;
+  --surface-sunken: #ffffff;
+  --border: #e4e6ea;
+  --border-strong: #d4d7dd;
+  --control-border: #cfd2d8;
+
+  /* Text */
+  --ink: #0f1011;
+  --ink-secondary: #3c4149;
+  --muted: #6b6f76;
+  --faint: #9a9ea6;
+
+  /* Model status */
+  --success: #18794e;
+  --warning: #935600;
+  --failure: #c4312b;
+  --info: var(--accent-ink);
+  --success-bg: color-mix(in srgb, #18794e 9%, var(--surface));
+  --warning-bg: color-mix(in srgb, #d98e04 11%, var(--surface));
+  --failure-bg: color-mix(in srgb, #c4312b 8%, var(--surface));
+  --info-bg: color-mix(in srgb, var(--accent) 8%, var(--surface));
+
+  --focus: color-mix(in srgb, var(--accent) 55%, transparent);
+  --shadow: 0 1px 2px #0f10110a, 0 0 0 1px #0f101100;
+  --shadow-lift: 0 1px 2px #0f10110d, 0 8px 24px -12px #0f101126;
+  --edge-highlight: inset 0 1px 0 #ffffff;
+
+  /* Sidebar & shell */
+  --sidebar: var(--canvas);
+  --sidebar-text: var(--ink-secondary);
+  --sidebar-muted: var(--muted);
+  --sidebar-hover: #e8e9ed;
+  --sidebar-active: #ffffff;
+  --header-bg: color-mix(in srgb, var(--panel) 82%, transparent);
+
+  /* The machine illustration always sits on a dark screen. */
+  --screen: #0b0c0f;
+  --screen-border: #1c1e22;
+  --screen-ink: #d0d6e0;
+
+  /* Charts: neutral baseline + accent */
+  --chart-1: #b3b7c0;
+  --chart-2: #5e6ad2;
+  --chart-3: #d98e04;
+  --chart-4: #18794e;
+  --chart-grid: #eceef1;
+  --chart-cursor: #5e6ad214;
+
+  /* Type */
+  --font-ui:
+    'Inter Variable', 'IBM Plex Sans Arabic', system-ui, -apple-system,
+    'Segoe UI', Roboto, sans-serif;
+  --font-arabic:
+    'IBM Plex Sans Arabic', 'Inter Variable', system-ui, 'Segoe UI', Tahoma,
+    sans-serif;
+  --font-mono:
+    'JetBrains Mono Variable', ui-monospace, 'SF Mono', Consolas, monospace;
+  --text-caption: 0.75rem;
+  --text-small: 0.8125rem;
+  --text-body-sm: 0.875rem;
+  --text-body: 0.9375rem;
+  --text-lead: 1.0625rem;
+  --text-section: 1rem;
+  --text-title: clamp(1.75rem, 1.35rem + 1.2vw, 2.5rem);
+  --text-display: clamp(2.25rem, 1.4rem + 2.8vw, 3.5rem);
+
+  /* Spacing (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Shape */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-control: 8px;
+  --radius-panel: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 9999px;
+
+  /* Layout */
+  --touch: 2.5rem;
+  --sidebar-width: 15rem;
+  --header-height: 3.25rem;
+  --content-width: 74rem;
+  --shell-gap: 0.5rem;
+
+  /* Motion */
+  --motion-fast: 120ms;
+  --motion-normal: 200ms;
+  --motion-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --accent: #5e6ad2;
+  --accent-hover: #6f7ae0;
+  --accent-active: #5e69d1;
+  --accent-ink: #9ba4ff;
+  --on-accent: #ffffff;
+  --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
+  --accent-line: color-mix(in srgb, var(--accent) 45%, transparent);
+
+  --canvas: #010102;
+  --panel: #0f1011;
+  --surface: #141516;
+  --surface-raised: #18191a;
+  --surface-hover: #1c1d1f;
+  --surface-sunken: #0f1011;
+  --border: #23252a;
+  --border-strong: #34343a;
+  --control-border: #34343a;
+
+  --ink: #f7f8f8;
+  --ink-secondary: #d0d6e0;
+  --muted: #8a8f98;
+  --faint: #62666d;
+
+  --success: #4cb782;
+  --warning: #f2c94c;
+  --failure: #f07171;
+  --info: var(--accent-ink);
+  --success-bg: color-mix(in srgb, #4cb782 12%, var(--surface));
+  --warning-bg: color-mix(in srgb, #f2c94c 10%, var(--surface));
+  --failure-bg: color-mix(in srgb, #eb5757 13%, var(--surface));
+  --info-bg: color-mix(in srgb, var(--accent) 14%, var(--surface));
+
+  --focus: color-mix(in srgb, #5e69d1 70%, transparent);
+  --shadow: none;
+  --shadow-lift: 0 12px 32px -16px #000000;
+  --edge-highlight: inset 0 1px 0 #ffffff08;
+
+  --sidebar: var(--canvas);
+  --sidebar-text: var(--ink-secondary);
+  --sidebar-muted: var(--muted);
+  --sidebar-hover: #111214;
+  --sidebar-active: #18191b;
+  --header-bg: color-mix(in srgb, var(--panel) 80%, transparent);
+
+  --screen: #08090b;
+  --screen-border: #23252a;
+
+  --chart-1: #4f535b;
+  --chart-2: #7782e6;
+  --chart-3: #f2c94c;
+  --chart-4: #4cb782;
+  --chart-grid: #1f2125;
+  --chart-cursor: #ffffff0a;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-panel: var(--surface);
+  --color-content: var(--ink);
+  --color-muted: var(--muted);
+  --color-action: var(--accent);
+  --color-line: var(--border);
+  --font-sans: var(--font-ui);
+  --font-mono: var(--font-mono);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-normal: 0ms;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
